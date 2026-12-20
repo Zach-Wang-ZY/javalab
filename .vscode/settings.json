@@ -1,0 +1,14 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
+  "java.checkstyle.version": "10.3.4",
+  "java.checkstyle.autocheck": true,
+  "spotbugs.enable": true,
+  "spotbugs.autoRun": true,
+  "coverage-gutters.coverageFileNames": ["jacoco.xml"],
+  "coverage-gutters.coverageBaseDir": "target/site/jacoco",
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "java.dependency.packagePresentation": "flat",
+  "java.format.settings.url": ".vscode/java-formatter.xml"
+}

@@ -1,0 +1,5 @@
+# Created at 2026-12-20T22:59:10.661
+Boot Manifest-JAR contains absolute paths in classpath 'D:\00_WZY\PROJECT\Source\Repos\javalab\ordered-container-demo\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

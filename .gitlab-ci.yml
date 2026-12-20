@@ -1,0 +1,94 @@
+stages:
+  - validate
+  - test
+  - quality
+  - package
+  - docs
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end"
+
+cache:
+  paths:
+    - .m2/repository/
+    - target/
+
+checkstyle:
+  stage: validate
+  image: maven:3.8.6-openjdk-11
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS checkstyle:check
+  artifacts:
+    when: always
+    paths:
+      - target/checkstyle-result.xml
+
+unit-test:
+  stage: test
+  image: maven:3.8.6-openjdk-11
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/*.xml
+    paths:
+      - target/surefire-reports/
+
+integration-test:
+  stage: test
+  image: maven:3.8.6-openjdk-11
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS verify -DskipTests=false
+  artifacts:
+    when: always
+    reports:
+      junit: target/failsafe-reports/*.xml
+    paths:
+      - target/failsafe-reports/
+
+coverage:
+  stage: quality
+  image: maven:3.8.6-openjdk-11
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS test jacoco:report jacoco:check
+    - awk -F"," '/LINE/{print "Line coverage: " $5 "%"}' target/site/jacoco/jacoco.csv || true
+  coverage: '/Line coverage: ([0-9.]+)%/'
+  artifacts:
+    when: always
+    paths:
+      - target/site/jacoco/
+    expire_in: 1 week
+
+spotbugs:
+  stage: quality
+  image: maven:3.8.6-openjdk-11
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS spotbugs:check
+  artifacts:
+    when: always
+    paths:
+      - target/spotbugsXml.xml
+
+package:
+  stage: package
+  image: maven:3.8.6-openjdk-11
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+
+docs:
+  stage: docs
+  image: maven:3.8.6-openjdk-11
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS javadoc:javadoc
+    - mkdir -p public
+    - cp -r target/site/apidocs/* public/
+  artifacts:
+    paths:
+      - public/
+  only:
+    - main
