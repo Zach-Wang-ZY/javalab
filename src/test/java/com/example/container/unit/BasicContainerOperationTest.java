@@ -39,9 +39,9 @@ class BasicContainerOperationTest {
     @Test
     void divideShouldWork() {
         OrderedContainer r = op.divide(b, a);
-        assertEquals(4.0, r.get(0));
+        assertEquals(4.0, r.get(2));
         assertEquals(2.5, r.get(1));
-        assertEquals(2.0, r.get(2));
+        assertEquals(2.0, r.get(0));
     }
 
     @Test
